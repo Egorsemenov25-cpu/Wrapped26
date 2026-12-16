@@ -221,8 +221,8 @@ html, body {
 
 .progress-bars {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 1cqw;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0.9cqw;
   pointer-events: auto;
 }
 
@@ -454,7 +454,10 @@ html, body {
 .arch-card,
 .game-sleeve,
 .s7-item,
-.mystery-card {
+.mystery-card,
+.vinyl-player,
+.s9-bonus-cell,
+.s9-banner-btn {
   position: relative;
   z-index: 35;
   pointer-events: auto;
@@ -2002,6 +2005,562 @@ html, body {
 .slide-8.is-active .replay-btn { animation: popSpring 0.85s var(--ease-spring) 1.75s forwards; }
 .replay-btn svg { width: 46%; height: 46%; }
 .replay-btn:hover { background: var(--lime); border-color: var(--ink); transform: rotate(-45deg) scale(1.08); }
+
+/* =========================================================
+   SLIDE 9 — SOUNDTRACK OF OUR CHAT (VINYL + KYLIE MINOGUE)
+   ========================================================= */
+.s9-v-left { left: 4.5cqw; top: 9.8cqw; }
+.s9-v-right { right: 4.5cqw; top: 9.8cqw; }
+.s9-h-top { top: 15.8cqw; }
+.s9-h-mid1 { top: 44.8cqw; }
+.s9-h-mid2 { top: 114.8cqw; }
+.s9-h-mid3 { top: 131.5cqw; }
+.s9-h-bot { top: 152.5cqw; }
+
+.s9-ch-tl { top: 13.5cqw; left: 2.2cqw; }
+.s9-ch-tr { top: 13.5cqw; right: 2.2cqw; }
+.s9-ch-m1l { top: 42.5cqw; left: 2.2cqw; }
+.s9-ch-m1r { top: 42.5cqw; right: 2.2cqw; }
+.s9-ch-m2l { top: 112.5cqw; left: 2.2cqw; }
+
+.s9-header {
+  position: absolute;
+  top: 19cqw;
+  left: 7.4cqw;
+  right: 7.4cqw;
+  z-index: 15;
+}
+
+.s9-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 12.6cqw;
+  line-height: 0.87;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.s9-title-row2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.s9-match-badge {
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 1.6cqw;
+  padding: 1.4cqw 2.2cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.05;
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.slide-9.is-active .s9-match-badge {
+  animation: popSpring 0.9s var(--ease-spring) var(--d, 0.56s) forwards;
+}
+
+.s9-match-badge b {
+  font-family: var(--font-sans);
+  font-size: 4.1cqw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.s9-match-badge span {
+  font-size: 1.45cqw;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin-top: 0.35cqw;
+}
+
+/* Center Spinning Vinyl Turntable */
+.s9-vinyl-stage {
+  position: absolute;
+  top: 44.8cqw;
+  left: 4.5cqw;
+  right: 4.5cqw;
+  height: 70cqw;
+  display: grid;
+  place-items: center;
+  z-index: 25;
+}
+
+.vinyl-player {
+  position: relative;
+  width: 59cqw;
+  height: 59cqw;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.84) rotate(-25deg);
+}
+
+.slide-9.is-active .vinyl-player {
+  animation: vinylEnter 1.25s var(--ease-snap) 0.42s forwards;
+}
+
+@keyframes vinylEnter {
+  from { opacity: 0; transform: scale(0.82) rotate(-28deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.vinyl-shadow {
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.34) 48%, transparent 74%);
+  transform: translateY(3.2cqw);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.vinyl-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #0A0A0B 0%, #141417 44%, #09090B 62%, #19191E 82%, #070709 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
+    inset 0 0 18px rgba(0, 0, 0, 0.85),
+    0 14px 32px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.vinyl-player:hover .vinyl-disc { transform: scale(1.022); }
+.vinyl-player:active .vinyl-disc { transform: scale(0.97); }
+
+/* Microscopic concentric vinyl grooves */
+.vinyl-grooves {
+  position: absolute;
+  inset: 2.5%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.055) 0px,
+    rgba(255, 255, 255, 0.055) 1px,
+    transparent 1.2px,
+    transparent 3.4px
+  );
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* Spinning Rotor (Iridescent label + micro groove shimmer) */
+.vinyl-rotor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  animation: spinSlow 5.8s linear infinite;
+  animation-play-state: paused;
+}
+
+.vinyl-player.is-spinning .vinyl-rotor {
+  animation-play-state: running;
+}
+
+.vinyl-label-wrap {
+  width: 38.5%;
+  height: 38.5%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1.5px rgba(255, 255, 255, 0.15),
+    0 0 0 6px rgba(10, 10, 12, 0.85);
+}
+
+.vinyl-label-img {
+  width: 112%;
+  height: 112%;
+  margin: -6%;
+  object-fit: cover;
+  display: block;
+}
+
+.vinyl-spindle {
+  position: absolute;
+  width: 4.8%;
+  height: 4.8%;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 0 1.5px rgba(255, 255, 255, 0.3);
+}
+
+/* Fixed realistic studio light specular reflections on vinyl */
+.vinyl-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.14) 24deg,
+    transparent 52deg,
+    transparent 175deg,
+    rgba(255, 255, 255, 0.12) 202deg,
+    transparent 232deg,
+    transparent 360deg
+  );
+  pointer-events: none;
+}
+
+/* Upright 128 BPM Equalizer Waveform on lower vinyl arc */
+.vinyl-bpm-overlay {
+  position: absolute;
+  bottom: 7.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1cqw;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.vinyl-wave {
+  display: flex;
+  align-items: center;
+  gap: 0.85cqw;
+  height: 6.4cqw;
+}
+
+.vinyl-wave i {
+  display: block;
+  width: 0.62cqw;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.85);
+  height: 28%;
+  transition: height 0.25s;
+}
+
+/* Natural static waveform contour */
+.vinyl-wave i:nth-child(1), .vinyl-wave i:nth-child(17) { height: 14%; }
+.vinyl-wave i:nth-child(2), .vinyl-wave i:nth-child(16) { height: 24%; }
+.vinyl-wave i:nth-child(3), .vinyl-wave i:nth-child(15) { height: 42%; }
+.vinyl-wave i:nth-child(4), .vinyl-wave i:nth-child(14) { height: 64%; }
+.vinyl-wave i:nth-child(5), .vinyl-wave i:nth-child(13) { height: 35%; }
+.vinyl-wave i:nth-child(6), .vinyl-wave i:nth-child(12) { height: 84%; }
+.vinyl-wave i:nth-child(7), .vinyl-wave i:nth-child(11) { height: 52%; }
+.vinyl-wave i:nth-child(8), .vinyl-wave i:nth-child(10) { height: 74%; }
+.vinyl-wave i:nth-child(9) { height: 96%; }
+
+/* Pulsing at authentic 128 BPM (468.75ms per beat) when spinning */
+.vinyl-player.is-spinning .vinyl-wave i:nth-child(odd) {
+  background: var(--lime);
+  animation: bpmBar 0.468s ease-in-out infinite alternate;
+}
+
+.vinyl-player.is-spinning .vinyl-wave i:nth-child(even) {
+  background: rgba(255, 255, 255, 0.92);
+  animation: bpmBar 0.468s ease-in-out 0.234s infinite alternate;
+}
+
+.vinyl-player.is-spinning .vinyl-wave i:nth-child(3n) {
+  animation-duration: 0.703s;
+}
+
+@keyframes bpmBar {
+  from { transform: scaleY(0.45); opacity: 0.75; }
+  to { transform: scaleY(1.18); opacity: 1; }
+}
+
+.vinyl-bpm-txt {
+  font-family: var(--font-mono);
+  font-size: 2cqw;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Swinging Minimalist Turntable Tonearm */
+.vinyl-tonearm {
+  position: absolute;
+  top: -1cqw;
+  right: -7.5cqw;
+  width: 11cqw;
+  height: 36cqw;
+  transform-origin: 68% 12%;
+  transform: rotate(-4deg);
+  transition: transform 0.9s var(--ease-snap);
+  pointer-events: none;
+  z-index: 12;
+}
+
+.vinyl-player.is-spinning .vinyl-tonearm {
+  transform: rotate(21deg);
+}
+
+.arm-pivot {
+  position: absolute;
+  top: 0;
+  right: 0.5cqw;
+  width: 6.2cqw;
+  height: 6.2cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #555, #141416 70%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 0 0 1.2px rgba(255, 255, 255, 0.3);
+}
+
+.arm-rod {
+  position: absolute;
+  top: 4.5cqw;
+  right: 3.1cqw;
+  width: 0.95cqw;
+  height: 27cqw;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #999, #222, #777);
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.22);
+}
+
+.arm-head {
+  position: absolute;
+  bottom: 1.5cqw;
+  right: 2.1cqw;
+  width: 2.9cqw;
+  height: 5.5cqw;
+  border-radius: 0.7cqw;
+  background: var(--ink);
+  border: 1px solid var(--lime);
+  transform: rotate(16deg);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Peeking iridescent swirl blob on right edge */
+.s9-side-blob {
+  position: absolute;
+  right: -5cqw;
+  bottom: -16cqw;
+  width: 19cqw;
+  z-index: 28;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(8cqw) scale(0.8);
+}
+
+.slide-9.is-active .s9-side-blob {
+  animation: blobBloom 1.3s var(--ease-snap) 0.75s forwards;
+}
+
+.s9-side-blob img {
+  width: 100%;
+  height: auto;
+  display: block;
+  animation: floatOrganic 9s ease-in-out 2s infinite;
+}
+
+/* Track Info Band */
+.s9-track-band {
+  position: absolute;
+  top: 114.8cqw;
+  left: 4.5cqw;
+  right: 4.5cqw;
+  height: 16.7cqw;
+  display: flex;
+  align-items: center;
+  padding: 0 3.6cqw;
+  z-index: 20;
+}
+
+.s9-track-main { width: 100%; }
+
+.s9-track-title {
+  font-family: var(--font-sans);
+  font-size: 4.45cqw;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1.12;
+  opacity: 0;
+  transform: translateY(2.5cqw);
+}
+
+.slide-9.is-active .s9-track-title {
+  animation: fadeSlide 0.85s var(--ease-snap) 0.72s forwards;
+}
+
+.s9-track-sub-row {
+  margin-top: 1.4cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  opacity: 0;
+}
+
+.slide-9.is-active .s9-track-sub-row {
+  animation: fadeIn 0.8s ease 0.92s forwards;
+}
+
+.s9-track-sub {
+  font-size: 2.35cqw;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: #363634;
+}
+
+.s9-vinyl-state {
+  font-family: var(--font-mono);
+  font-size: 1.85cqw;
+  font-weight: 700;
+  padding: 0.55cqw 1.5cqw;
+  border-radius: 99px;
+  background: rgba(10, 10, 10, 0.08);
+  color: var(--ink);
+  letter-spacing: 0.03em;
+  transition: background 0.25s, color 0.25s;
+}
+
+.slide-9.is-vinyl-playing .s9-vinyl-state {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* Two Bonus Track Cards */
+.s9-bonus-grid {
+  position: absolute;
+  top: 131.5cqw;
+  left: 4.5cqw;
+  right: 4.5cqw;
+  height: 21cqw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  z-index: 20;
+}
+
+.s9-bonus-cell {
+  padding: 2.6cqw 3.4cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(3cqw);
+  transition: background 0.25s;
+}
+
+.s9-bonus-cell:first-child {
+  border-right: 1px solid var(--hairline-strong);
+}
+
+.s9-bonus-cell:hover {
+  background: rgba(226, 255, 0, 0.26);
+}
+
+.slide-9.is-active .s9-bonus-cell {
+  animation: fadeSlide 0.85s var(--ease-snap) var(--d, 0.95s) forwards;
+}
+
+.s9-bonus-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.4cqw;
+}
+
+.s9-bonus-num { font-size: 2.55cqw; font-weight: 700; color: rgba(10, 10, 10, 0.45); }
+.s9-bonus-arr { font-size: 3.1cqw; font-weight: 600; }
+.s9-bonus-kicker { font-size: 2cqw; font-weight: 700; letter-spacing: 0.02em; color: #363634; margin-bottom: 0.8cqw; }
+.s9-bonus-name { font-size: 3.55cqw; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+
+/* Grand Finale 2027 Acid-Lime Banner */
+.s9-banner-wrap {
+  position: absolute;
+  top: 152.5cqw;
+  left: 4.5cqw;
+  right: 4.5cqw;
+  bottom: 4.2cqw;
+  z-index: 35;
+  display: flex;
+  align-items: stretch;
+  background: var(--lime);
+  border: 1.2px solid var(--ink);
+  opacity: 0;
+  transform: translateY(4cqw) scale(0.96);
+}
+
+.slide-9.is-active .s9-banner-wrap {
+  animation: popSpring 0.95s var(--ease-spring) 1.2s forwards;
+}
+
+.s9-banner-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 2.6cqw 3.2cqw;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8cqw;
+  color: var(--ink);
+}
+
+.s9-banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.s9-banner-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 7.4cqw;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+}
+
+.s9-banner-arr {
+  font-size: 5cqw;
+  font-weight: 700;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.s9-banner-btn:hover .s9-banner-arr {
+  transform: translate(15%, -15%);
+}
+
+.s9-banner-sub {
+  font-size: 2.15cqw;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.s9-replay {
+  align-self: center;
+  margin-right: 2.8cqw;
+  width: 8.6cqw;
+  height: 8.6cqw;
+  flex-shrink: 0;
+  opacity: 1 !important;
+  transform: scale(1) !important;
+  background: var(--ink);
+  color: var(--lime);
+  border-color: var(--ink);
+}
+
+.s9-replay:hover {
+  background: #FFF;
+  color: var(--ink);
+  transform: rotate(-45deg) scale(1.08) !important;
+}
 
 /* =========================================================
    ARCHETYPE DOSSIER OVERLAY (SMNVWV & УМНИЦА)

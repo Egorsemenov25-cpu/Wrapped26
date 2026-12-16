@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>SMNVWV × УМНИЦА® — OUR CHAT LORE 25↗26</title>
+  <meta name="description" content="Официальный отчёт переписки SMNVWV × УМНИЦА® — 307 дней переписки, 11 часов голосовых и 0 шансов остаться равнодушными." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SMNVWV × УМНИЦА® — OUR CHAT LORE 25↗26" />
+  <meta property="og:description" content="Интерактивные итоги года в формате сторис: вехи, цифры, архетипы, наши игры и саундтрек чата." />
+  <meta property="og:image" content="assets/lego-scene.png" />
+  <meta name="theme-color" content="#E2FF00" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@600;700&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet" />
@@ -15,8 +21,9 @@
     <div class="ambient-orb ambient-orb-2"></div>
   </div>
 
-  <!-- Hidden Audio Element + Local MP3 Picker for sombr — 12 to 12 -->
+  <!-- Hidden Audio Elements + Local MP3 Picker -->
   <audio id="bgMusic" loop playsinline preload="auto"></audio>
+  <audio id="kylieMusic" loop playsinline preload="auto"></audio>
   <input type="file" id="musicFileInput" accept="audio/*" hidden />
 
   <main class="stage-wrapper">
@@ -29,7 +36,7 @@
       <!-- Subtle tactile paper grain -->
       <div class="grain-overlay" aria-hidden="true"></div>
 
-      <!-- Stories Progress Bar (8 slides) + Music Pill + Utility HUD -->
+      <!-- Stories Progress Bar (9 slides) + Music Pill + Utility HUD -->
       <header class="story-hud">
         <div class="progress-bars" id="progressBars">
           <div class="progress-track" data-index="0"><div class="progress-fill"></div></div>
@@ -40,16 +47,17 @@
           <div class="progress-track" data-index="5"><div class="progress-fill"></div></div>
           <div class="progress-track" data-index="6"><div class="progress-fill"></div></div>
           <div class="progress-track" data-index="7"><div class="progress-fill"></div></div>
+          <div class="progress-track" data-index="8"><div class="progress-fill"></div></div>
         </div>
 
         <div class="hud-bar">
-          <!-- Authentic Story Music Badge: sombr — 12 to 12 -->
+          <!-- Authentic Story Music Badge (auto-switches on Slide 9!) -->
           <div class="music-pill-group">
-            <button class="music-pill" id="btnMusic" type="button" title="Включить / выключить трек sombr — 12 to 12 (M)">
+            <button class="music-pill" id="btnMusic" type="button" title="Включить / выключить трек (M)">
               <span class="eq-bars" aria-hidden="true">
                 <i></i><i></i><i></i>
               </span>
-              <span class="music-meta">
+              <span class="music-meta" id="musicTrackLabel">
                 <b>sombr</b> — 12 to 12
               </span>
               <span class="music-status" id="musicStatus">PLAY</span>
@@ -106,7 +114,7 @@
         <div class="s1-rail anim-fade-in" style="--d: 0.45s">
           <span class="rail-num rail-active">01</span>
           <span class="rail-line"></span>
-          <span class="rail-num rail-total">08</span>
+          <span class="rail-num rail-total">09</span>
         </div>
 
         <span class="crosshair s1-ch-1" style="--d: 0.55s"></span>
@@ -193,7 +201,7 @@
           <div class="slide-pager">
             <span class="pager-cur">02</span>
             <span class="pager-dash"></span>
-            <span class="pager-tot">08</span>
+            <span class="pager-tot">09</span>
           </div>
         </div>
 
@@ -268,7 +276,7 @@
           <div class="slide-pager">
             <span class="pager-cur">03</span>
             <span class="pager-dash"></span>
-            <span class="pager-tot">08</span>
+            <span class="pager-tot">09</span>
           </div>
         </div>
         <div class="grid-line grid-h s3-h-top"></div>
@@ -354,7 +362,7 @@
           <div class="slide-pager">
             <span class="pager-cur">04</span>
             <span class="pager-dash"></span>
-            <span class="pager-tot">08</span>
+            <span class="pager-tot">09</span>
           </div>
         </div>
 
@@ -462,7 +470,7 @@
           <div class="slide-pager">
             <span class="pager-cur">05</span>
             <span class="pager-dash"></span>
-            <span class="pager-tot">08</span>
+            <span class="pager-tot">09</span>
           </div>
         </div>
 
@@ -560,7 +568,7 @@
           <div class="slide-pager">
             <span class="pager-cur">06</span>
             <span class="pager-dash"></span>
-            <span class="pager-tot">08</span>
+            <span class="pager-tot">09</span>
           </div>
         </div>
         <div class="grid-line grid-h s6-h-top"></div>
@@ -627,7 +635,7 @@
           <div class="slide-pager">
             <span class="pager-cur">07</span>
             <span class="pager-dash"></span>
-            <span class="pager-tot">08</span>
+            <span class="pager-tot">09</span>
           </div>
         </div>
 
@@ -704,7 +712,7 @@
           <div class="slide-pager">
             <span class="pager-cur">08</span>
             <span class="pager-dash"></span>
-            <span class="pager-tot">08</span>
+            <span class="pager-tot">09</span>
           </div>
         </div>
 
@@ -781,9 +789,130 @@
             <span class="cta-label">В ДОЛГИЙ ЯЩИК</span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
           </button>
+        </div>
+      </section>
 
-          <button class="replay-btn" id="btnReplay" type="button" title="Смотреть сначала (R)" aria-label="Смотреть сначала">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      <!-- =========================================================
+           SLIDE 9 — SOUNDTRACK OF OUR CHAT (VINYL + KYLIE MINOGUE)
+           ========================================================= -->
+      <section class="slide slide-9" data-slide="8" data-duration="22000">
+        <div class="grid-line grid-v s9-v-left"></div>
+        <div class="grid-line grid-v s9-v-right"></div>
+        <div class="grid-line grid-h s9-h-top"></div>
+        <div class="grid-line grid-h s9-h-mid1"></div>
+        <div class="grid-line grid-h s9-h-mid2"></div>
+        <div class="grid-line grid-h s9-h-mid3"></div>
+        <div class="grid-line grid-h s9-h-bot"></div>
+
+        <span class="crosshair s9-ch-tl" style="--d: 0.15s"></span>
+        <span class="crosshair s9-ch-tr" style="--d: 0.2s"></span>
+        <span class="crosshair s9-ch-m1l" style="--d: 0.3s"></span>
+        <span class="crosshair s9-ch-m1r" style="--d: 0.35s"></span>
+        <span class="crosshair s9-ch-m2l" style="--d: 0.65s"></span>
+
+        <div class="topbar s-std-topbar">
+          <div class="brand-lockup">
+            <span class="brand-name">SMNVWV</span>
+            <span class="brand-x">×</span>
+            <span class="brand-name">УМНИЦА<sup>®</sup></span>
+          </div>
+          <div class="slide-pager">
+            <span class="pager-cur">09</span>
+            <span class="pager-dash"></span>
+            <span class="pager-tot">09</span>
+          </div>
+        </div>
+
+        <div class="s9-header">
+          <span class="mask-line"><h2 class="s9-title line-inner" style="--d: 0.18s">SOUNDTRACK</h2></span>
+          <div class="s9-title-row2">
+            <span class="mask-line"><h2 class="s9-title line-inner" style="--d: 0.34s">OF OUR CHAT</h2></span>
+            <div class="s9-match-badge" style="--d: 0.56s">
+              <b>100%</b>
+              <span>СОВПАДЕНИЕ<br/>ТЕМПА</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE SPINNING VINYL TURNTABLE -->
+        <div class="s9-vinyl-stage tilt-layer" data-depth="10">
+          <button class="vinyl-player" id="vinylPlayer" type="button" aria-label="Воспроизвести или поставить на паузу Kylie Minogue — In My Arms">
+            <div class="vinyl-shadow" aria-hidden="true"></div>
+            <div class="vinyl-disc">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-rotor">
+                <div class="vinyl-label-wrap">
+                  <img src="assets/vinyl-label.png" alt="Виниловая пластинка" class="vinyl-label-img" />
+                </div>
+                <span class="vinyl-spindle"></span>
+              </div>
+              <div class="vinyl-glare" aria-hidden="true"></div>
+
+              <!-- Upright live 128 BPM equalizer overlaid on lower vinyl arc -->
+              <div class="vinyl-bpm-overlay" aria-hidden="true">
+                <div class="vinyl-wave">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <span class="vinyl-bpm-txt">128 BPM</span>
+              </div>
+            </div>
+
+            <!-- Swinging Swiss Minimalist Tonearm -->
+            <div class="vinyl-tonearm" aria-hidden="true">
+              <span class="arm-pivot"></span>
+              <span class="arm-rod"></span>
+              <span class="arm-head"></span>
+            </div>
+          </button>
+
+          <!-- Peeking iridescent swirl on right edge -->
+          <div class="s9-side-blob" aria-hidden="true">
+            <img src="assets/blob-vinyl-side.png" alt="" />
+          </div>
+        </div>
+
+        <!-- Track Info Band -->
+        <div class="s9-track-band">
+          <div class="s9-track-main">
+            <h3 class="s9-track-title">Kylie Minogue — In My Arms</h3>
+            <div class="s9-track-sub-row">
+              <span class="s9-track-sub">ПУЛЬС ЧАТА: 128 BPM</span>
+              <span class="s9-vinyl-state" id="vinylStateLabel">▶ НАЖМИ НА ПЛАСТИНКУ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Bonus Track Cards -->
+        <div class="s9-bonus-grid">
+          <div class="s9-bonus-cell" style="--d: 0.9s">
+            <div class="s9-bonus-top">
+              <span class="s9-bonus-num">01</span>
+              <span class="s9-bonus-arr">↗</span>
+            </div>
+            <div class="s9-bonus-kicker">ПОД НАСТРОЕНИЕ</div>
+            <div class="s9-bonus-name">Be Mine</div>
+          </div>
+          <div class="s9-bonus-cell" style="--d: 1.08s">
+            <div class="s9-bonus-top">
+              <span class="s9-bonus-num">02</span>
+              <span class="s9-bonus-arr">↗</span>
+            </div>
+            <div class="s9-bonus-kicker">ДЛЯ ЖАВОРОНКОВ</div>
+            <div class="s9-bonus-name">Colorado</div>
+          </div>
+        </div>
+
+        <!-- Grand Finale 2027 Banner + Replay -->
+        <div class="s9-banner-wrap">
+          <button class="s9-banner-btn" id="btnNextYear" type="button">
+            <div class="s9-banner-row">
+              <span class="s9-banner-title">ДВИГАЕМСЯ ДАЛЬШЕ В 2027</span>
+              <span class="s9-banner-arr">↗</span>
+            </div>
+            <div class="s9-banner-sub">SMNVWV &amp; УМНИЦА • ПРОДОЛЖЕНИЕ СЛЕДУЕТ</div>
+          </button>
+          <button class="replay-btn s9-replay" id="btnReplay" type="button" title="Смотреть сначала (R)" aria-label="Смотреть сначала">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
           </button>
         </div>
       </section>

@@ -15,14 +15,19 @@
   const btnSound = document.getElementById('btnSound');
   const btnMusic = document.getElementById('btnMusic');
   const btnUploadMusic = document.getElementById('btnUploadMusic');
+  const musicTrackLabel = document.getElementById('musicTrackLabel');
   const musicStatus = document.getElementById('musicStatus');
   const bgMusic = document.getElementById('bgMusic');
+  const kylieMusic = document.getElementById('kylieMusic');
   const musicFileInput = document.getElementById('musicFileInput');
 
   const btnStart = document.getElementById('btnStart');
   const btnPocket = document.getElementById('btnPocket');
   const btnVault = document.getElementById('btnVault');
   const btnReplay = document.getElementById('btnReplay');
+  const btnNextYear = document.getElementById('btnNextYear');
+  const vinylPlayer = document.getElementById('vinylPlayer');
+  const vinylStateLabel = document.getElementById('vinylStateLabel');
   const mysteryCard = document.getElementById('mysteryCard');
   const archetypeModal = document.getElementById('archetypeModal');
   const btnCloseDossier = document.getElementById('btnCloseDossier');
@@ -46,7 +51,7 @@
   let activeCounterHandles = [];
   let receiptTickTimers = [];
 
-  // Per-slide desktop ambient glow mood (8 slides)
+  // Per-slide desktop ambient glow mood (9 slides)
   const SLIDE_MOODS = [
     ['radial-gradient(circle, #7B1BFF 0%, transparent 70%)', 'radial-gradient(circle, #E2FF00 0%, transparent 70%)'],
     ['radial-gradient(circle, #E2FF00 0%, transparent 70%)', 'radial-gradient(circle, #3B3B48 0%, transparent 70%)'],
@@ -56,65 +61,50 @@
     ['radial-gradient(circle, #E2FF00 0%, transparent 70%)', 'radial-gradient(circle, #FF9E6D 0%, transparent 70%)'],
     ['radial-gradient(circle, #8B2CFF 0%, transparent 70%)', 'radial-gradient(circle, #2EF5D4 0%, transparent 70%)'],
     ['radial-gradient(circle, #0099FF 0%, transparent 70%)', 'radial-gradient(circle, #FF4D1A 0%, transparent 70%)'],
+    ['radial-gradient(circle, #8E2BFF 0%, transparent 70%)', 'radial-gradient(circle, #E2FF00 0%, transparent 70%)'],
   ];
 
   /* =======================================================
-     BACKGROUND MUSIC ENGINE: sombr — 12 to 12
-     Tier 1: Local assets/sombr-12-to-12.mp3 (or .m4a)
-     Tier 2: Official Apple Music / iTunes preview via JSONP
-     Tier 3: Instant local file picker button
+     DUAL-TRACK MUSIC ENGINE
+     Slides 1–8: sombr — 12 to 12
+     Slide 9 (Vinyl): Kylie Minogue — In My Arms
      ======================================================= */
-  class MusicPlayer {
-    constructor(audioEl) {
+  class TrackChannel {
+    constructor(audioEl, config, onStateChange) {
       this.audio = audioEl;
+      this.config = config;
+      this.onStateChange = onStateChange;
       this.audio.volume = 0;
-      this.targetVol = 0.72;
+      this.targetVol = config.targetVol || 0.72;
       this.isPlaying = false;
       this.sourceReady = false;
       this.loading = false;
-      this.fadeRaf = null;
       this.customLoaded = false;
+      this.fadeRaf = null;
 
       this.audio.addEventListener('play', () => {
         this.isPlaying = true;
-        this.syncUI();
+        this.onStateChange();
       });
       this.audio.addEventListener('pause', () => {
         this.isPlaying = false;
-        this.syncUI();
+        this.onStateChange();
       });
 
-      // Pre-resolve track source quietly on boot
       this.resolveTrack();
     }
 
-    syncUI() {
-      stage.classList.toggle('music-playing', this.isPlaying);
-      if (musicStatus) {
-        if (this.loading) musicStatus.textContent = '...';
-        else musicStatus.textContent = this.isPlaying ? 'ON' : 'PLAY';
-      }
-    }
-
-    fadeTo(vol, duration = 700, onDone) {
+    fadeTo(vol, duration = 650, onDone) {
       cancelAnimationFrame(this.fadeRaf);
       const startVol = this.audio.volume;
       const startTime = performance.now();
       const step = (now) => {
         const t = Math.min(1, (now - startTime) / duration);
         this.audio.volume = Math.max(0, Math.min(1, startVol + (vol - startVol) * t));
-        if (t < 1) {
-          this.fadeRaf = requestAnimationFrame(step);
-        } else if (onDone) {
-          onDone();
-        }
+        if (t < 1) this.fadeRaf = requestAnimationFrame(step);
+        else if (onDone) onDone();
       };
       this.fadeRaf = requestAnimationFrame(step);
-    }
-
-    duck(ducked) {
-      if (!this.isPlaying) return;
-      this.fadeTo(ducked ? 0.22 : this.targetVol, 350);
     }
 
     tryLocalSrc(url) {
@@ -137,7 +127,7 @@
 
     fetchItunesPreview() {
       return new Promise((resolve) => {
-        const cbName = '__sombrItunesCb_' + Date.now();
+        const cbName = `__itunesCb_${this.config.key}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
         const script = document.createElement('script');
         let done = false;
 
@@ -151,32 +141,18 @@
           done = true;
           cleanup();
           const results = (data && data.results) || [];
+          const { artistRx, trackRx } = this.config;
           const match =
-            results.find(r =>
-              r.previewUrl &&
-              /sombr/i.test(r.artistName || '') &&
-              /12\s*to\s*12/i.test(r.trackName || '')
-            ) ||
-            results.find(r => r.previewUrl && /12\s*to\s*12/i.test(r.trackName || '')) ||
+            results.find(r => r.previewUrl && artistRx.test(r.artistName || '') && trackRx.test(r.trackName || '')) ||
+            results.find(r => r.previewUrl && trackRx.test(r.trackName || '')) ||
             results.find(r => r.previewUrl);
           resolve(match ? match.previewUrl : null);
         };
 
-        script.onerror = () => {
-          if (done) return;
-          done = true;
-          cleanup();
-          resolve(null);
-        };
+        script.onerror = () => { if (!done) { done = true; cleanup(); resolve(null); } };
+        setTimeout(() => { if (!done) { done = true; cleanup(); resolve(null); } }, 5000);
 
-        setTimeout(() => {
-          if (done) return;
-          done = true;
-          cleanup();
-          resolve(null);
-        }, 5000);
-
-        script.src = `https://itunes.apple.com/search?term=sombr+12+to+12&entity=song&limit=8&callback=${cbName}`;
+        script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(this.config.itunesQuery)}&entity=song&limit=10&callback=${cbName}`;
         document.head.appendChild(script);
       });
     }
@@ -184,80 +160,178 @@
     async resolveTrack() {
       if (this.customLoaded || this.sourceReady) return true;
       this.loading = true;
-      this.syncUI();
+      this.onStateChange();
 
-      // 1. Try local full track in assets/
-      const localCandidates = [
-        'assets/sombr-12-to-12.mp3',
-        'assets/sombr-12-to-12.m4a',
-        'assets/sombr-12-to-12.wav',
-      ];
-      for (const path of localCandidates) {
+      for (const path of this.config.localPaths) {
         if (await this.tryLocalSrc(path)) {
           this.audio.src = path;
           this.sourceReady = true;
           this.loading = false;
-          this.syncUI();
+          this.onStateChange();
           return true;
         }
       }
 
-      // 2. Automatic official Apple Music/iTunes preview fallback
       const previewUrl = await this.fetchItunesPreview();
       this.loading = false;
       if (previewUrl) {
         this.audio.src = previewUrl;
         this.sourceReady = true;
-        this.syncUI();
+        this.onStateChange();
         return true;
       }
 
-      this.syncUI();
+      this.onStateChange();
       return false;
     }
 
     loadLocalFile(file) {
       if (!file) return;
-      const objUrl = URL.createObjectURL(file);
       this.customLoaded = true;
       this.sourceReady = true;
-      this.audio.src = objUrl;
-      this.play();
+      this.audio.src = URL.createObjectURL(file);
+      return this.play();
     }
 
     async play() {
       if (!this.sourceReady) {
         const ok = await this.resolveTrack();
         if (!ok) {
-          // If completely offline without local file, open picker so user can drop MP3
           musicFileInput?.click();
-          return;
+          return false;
         }
       }
       try {
-        this.audio.volume = 0.02;
+        this.audio.volume = Math.max(0.02, this.audio.volume);
         await this.audio.play();
         this.fadeTo(this.targetVol, 850);
+        return true;
       } catch (_) {
         this.isPlaying = false;
-        this.syncUI();
+        this.onStateChange();
+        return false;
       }
     }
 
-    pause() {
-      if (!this.isPlaying) return;
-      this.fadeTo(0.001, 350, () => {
+    pause(fadeMs = 450) {
+      if (!this.isPlaying && this.audio.paused) return;
+      this.fadeTo(0.001, fadeMs, () => {
         this.audio.pause();
       });
     }
+  }
+
+  class MusicCoordinator {
+    constructor() {
+      this.activeKey = 'sombr';
+      this.userWantsMusic = false;
+      this.channels = {
+        sombr: new TrackChannel(bgMusic, {
+          key: 'sombr',
+          labelHtml: '<b>sombr</b> — 12 to 12',
+          localPaths: ['assets/sombr-12-to-12.mp3', 'assets/sombr-12-to-12.m4a', 'assets/sombr-12-to-12.wav'],
+          itunesQuery: 'sombr 12 to 12',
+          artistRx: /sombr/i,
+          trackRx: /12\s*to\s*12/i,
+          targetVol: 0.72,
+        }, () => this.syncUI()),
+        kylie: new TrackChannel(kylieMusic, {
+          key: 'kylie',
+          labelHtml: '<b>Kylie Minogue</b> — In My Arms',
+          localPaths: ['assets/kylie-in-my-arms.mp3', 'assets/kylie-in-my-arms.m4a', 'assets/kylie-in-my-arms.wav'],
+          itunesQuery: 'Kylie Minogue In My Arms',
+          artistRx: /kylie/i,
+          trackRx: /in\s*my\s*arms/i,
+          targetVol: 0.78,
+        }, () => this.syncUI()),
+      };
+    }
+
+    get current() {
+      return this.channels[this.activeKey];
+    }
+
+    get isPlaying() {
+      return this.current.isPlaying;
+    }
+
+    syncUI() {
+      const ch = this.current;
+      stage.classList.toggle('music-playing', ch.isPlaying);
+      if (musicTrackLabel) musicTrackLabel.innerHTML = ch.config.labelHtml;
+      if (musicStatus) {
+        if (ch.loading) musicStatus.textContent = '...';
+        else musicStatus.textContent = ch.isPlaying ? 'ON' : 'PLAY';
+      }
+
+      // Sync Slide 9 vinyl turntable animation & label with Kylie Minogue playback
+      const vinylSpinning = this.channels.kylie.isPlaying && currentIndex === 8;
+      if (vinylPlayer) vinylPlayer.classList.toggle('is-spinning', vinylSpinning);
+      const slide9 = slides[8];
+      if (slide9) slide9.classList.toggle('is-vinyl-playing', vinylSpinning);
+      if (vinylStateLabel) {
+        vinylStateLabel.textContent = vinylSpinning ? '● ИГРАЕТ • 128 BPM' : '▶ НАЖМИ НА ПЛАСТИНКУ';
+      }
+    }
+
+    switchForSlide(slideIdx) {
+      const nextKey = slideIdx === 8 ? 'kylie' : 'sombr';
+      if (nextKey === this.activeKey) {
+        // Still attempt auto-play Kylie if landing on Slide 9 while user already enabled music
+        if (nextKey === 'kylie' && this.userWantsMusic && !this.channels.kylie.isPlaying) {
+          this.channels.kylie.play();
+        }
+        this.syncUI();
+        return;
+      }
+
+      const prevCh = this.current;
+      const wasPlaying = prevCh.isPlaying || this.userWantsMusic;
+      prevCh.pause(550);
+
+      this.activeKey = nextKey;
+      this.syncUI();
+
+      // Auto-crossfade into the slide's track if audio was already enabled OR when entering vinyl Slide 9!
+      if (wasPlaying || nextKey === 'kylie') {
+        this.current.play().then(ok => {
+          if (ok) this.userWantsMusic = true;
+          this.syncUI();
+        });
+      }
+    }
+
+    play() {
+      this.userWantsMusic = true;
+      const otherKey = this.activeKey === 'kylie' ? 'sombr' : 'kylie';
+      this.channels[otherKey].pause(300);
+      return this.current.play();
+    }
+
+    pause() {
+      this.userWantsMusic = false;
+      this.current.pause(350);
+    }
 
     toggle() {
-      if (this.isPlaying) this.pause();
+      if (this.current.isPlaying) this.pause();
       else this.play();
+    }
+
+    duck(ducked) {
+      if (!this.current.isPlaying) return;
+      this.current.fadeTo(ducked ? 0.22 : this.current.targetVol, 350);
+    }
+
+    loadLocalFile(file) {
+      this.userWantsMusic = true;
+      const otherKey = this.activeKey === 'kylie' ? 'sombr' : 'kylie';
+      this.channels[otherKey].pause(200);
+      return this.current.loadLocalFile(file);
     }
   }
 
-  const music = new MusicPlayer(bgMusic);
+  const music = new MusicCoordinator();
 
   /* =======================================================
      WEB AUDIO MICRO-SOUNDSCAPE
@@ -565,6 +639,7 @@
     updateProgressVisuals();
     updateMood(currentIndex);
     runSlideCounters(nextSlide, currentIndex);
+    music.switchForSlide(currentIndex);
 
     sfx.playClick(dir === 'next' ? 1.06 : 0.86);
   }
@@ -623,7 +698,7 @@
 
   function onPointerDown(e) {
     if (isDossierOpen) return;
-    if (e.target.closest('button, .progress-track, .mystery-card, .game-sleeve, .s7-item, .arch-card, .dossier-modal')) return;
+    if (e.target.closest('button, .progress-track, .mystery-card, .game-sleeve, .s7-item, .arch-card, .dossier-modal, .vinyl-player, .s9-bonus-cell, .s9-banner-btn')) return;
     pointerActive = true;
     pointerStartX = e.clientX;
     pointerStartY = e.clientY;
@@ -1042,6 +1117,36 @@
       clearTimeout(vaultResetTimer);
       vaultResetTimer = setTimeout(() => { label.textContent = 'В ДОЛГИЙ ЯЩИК'; }, 3000);
     }
+  });
+
+  // Slide 9: Interactive Spinning Vinyl Turntable (Kylie Minogue — In My Arms)
+  vinylPlayer?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!sfx.enabled) sfx.setEnabled(true);
+    music.toggle();
+    sfx.playClick(music.isPlaying ? 1.15 : 0.82);
+  });
+
+  document.querySelectorAll('.s9-bonus-cell').forEach(cell => {
+    cell.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!sfx.enabled) sfx.setEnabled(true);
+      sfx.playClick(1.24);
+    });
+  });
+
+  // Slide 9: Grand Finale "ДВИГАЕМСЯ ДАЛЬШЕ В 2027 ↗" celebration burst
+  btnNextYear?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const sRect = stage.getBoundingClientRect();
+    const bRect = btnNextYear.getBoundingClientRect();
+    if (!sfx.enabled) sfx.setEnabled(true);
+    sfx.playWarmChord();
+    spawnBurst(bRect.left - sRect.left + bRect.width * 0.5, bRect.top - sRect.top + bRect.height * 0.2, {
+      colors: ['#E2FF00', '#7B1BFF', '#2EF5D4', '#0A0A0A', '#FFFFFF'],
+      shape: 'mixed',
+      count: 62,
+    });
   });
 
   /* =======================================================
