@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>SMNVWV × УМНИЦА® — OUR CHAT LORE 25↗26</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@600;700&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+  </div>
+
+  <!-- Hidden Audio Element + Local MP3 Picker for sombr — 12 to 12 -->
+  <audio id="bgMusic" loop playsinline preload="auto"></audio>
+  <input type="file" id="musicFileInput" accept="audio/*" hidden />
+
+  <main class="stage-wrapper">
+    <!-- Desktop side controls -->
+    <button class="nav-arrow nav-arrow-prev" id="btnPrev" aria-label="Предыдущий слайд">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+
+    <div class="story-stage" id="storyStage" role="region" aria-label="Итоги года SMNVWV и УМНИЦА">
+      <!-- Subtle tactile paper grain -->
+      <div class="grain-overlay" aria-hidden="true"></div>
+
+      <!-- Stories Progress Bar (8 slides) + Music Pill + Utility HUD -->
+      <header class="story-hud">
+        <div class="progress-bars" id="progressBars">
+          <div class="progress-track" data-index="0"><div class="progress-fill"></div></div>
+          <div class="progress-track" data-index="1"><div class="progress-fill"></div></div>
+          <div class="progress-track" data-index="2"><div class="progress-fill"></div></div>
+          <div class="progress-track" data-index="3"><div class="progress-fill"></div></div>
+          <div class="progress-track" data-index="4"><div class="progress-fill"></div></div>
+          <div class="progress-track" data-index="5"><div class="progress-fill"></div></div>
+          <div class="progress-track" data-index="6"><div class="progress-fill"></div></div>
+          <div class="progress-track" data-index="7"><div class="progress-fill"></div></div>
+        </div>
+
+        <div class="hud-bar">
+          <!-- Authentic Story Music Badge: sombr — 12 to 12 -->
+          <div class="music-pill-group">
+            <button class="music-pill" id="btnMusic" type="button" title="Включить / выключить трек sombr — 12 to 12 (M)">
+              <span class="eq-bars" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </span>
+              <span class="music-meta">
+                <b>sombr</b> — 12 to 12
+              </span>
+              <span class="music-status" id="musicStatus">PLAY</span>
+            </button>
+            <button class="hud-btn hud-btn-upload" id="btnUploadMusic" type="button" title="Загрузить свой MP3-файл трека" aria-label="Загрузить свой MP3">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </button>
+          </div>
+
+          <div class="hud-actions">
+            <button class="hud-btn" id="btnPause" type="button" aria-label="Пауза" title="Пауза (Пробел)">
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13l11-6.5z"/></svg>
+            </button>
+            <button class="hud-btn" id="btnSound" type="button" aria-label="Звук" title="Звук (M)">
+              <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Tap zones (Left 29% = Prev, Right 71% = Next, Hold = Pause) -->
+      <div class="tap-layer" id="tapLayer">
+        <div class="tap-zone tap-prev" data-action="prev"></div>
+        <div class="tap-zone tap-next" data-action="next"></div>
+      </div>
+
+      <!-- Canvas for celebration & reveal particles -->
+      <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+
+      <!-- =========================================================
+           SLIDE 1 — COVER: OUR CHAT LORE 25↗26
+           ========================================================= -->
+      <section class="slide slide-1 is-active" data-slide="0" data-duration="13500">
+        <div class="grid-line grid-h s1-h-top"></div>
+        <div class="grid-line grid-h s1-h-bot"></div>
+        <div class="grid-line grid-v s1-v-right"></div>
+
+        <div class="topbar s1-topbar anim-fade-down" style="--d: 0.1s">
+          <div class="brand-lockup">
+            <span class="brand-name">SMNVWV</span>
+            <span class="brand-x">×</span>
+            <span class="brand-name">УМНИЦА<sup>®</sup></span>
+          </div>
+          <div class="s1-meta">
+            <span>CHAT</span><i>/</i><span>LORE</span><i>/</i><span>STATS</span><i>/</i><span>2026</span>
+          </div>
+          <div class="s1-top-dot" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+          </div>
+        </div>
+
+        <div class="s1-rail anim-fade-in" style="--d: 0.45s">
+          <span class="rail-num rail-active">01</span>
+          <span class="rail-line"></span>
+          <span class="rail-num rail-total">08</span>
+        </div>
+
+        <span class="crosshair s1-ch-1" style="--d: 0.55s"></span>
+        <span class="crosshair s1-ch-2" style="--d: 0.72s"></span>
+
+        <div class="s1-body">
+          <div class="neon-ribbon s1-ribbon" style="--d: 0.28s">
+            <span>ОФИЦИАЛЬНЫЙ ОТЧЁТ ПЕРЕПИСКИ</span>
+          </div>
+
+          <h1 class="s1-headline" aria-label="OUR CHAT LORE 25 to 26">
+            <span class="mask-line"><span class="line-inner" style="--d: 0.42s">OUR</span></span>
+            <span class="mask-line"><span class="line-inner" style="--d: 0.6s">CHAT</span></span>
+            <span class="mask-line s1-lore-line">
+              <span class="line-inner" style="--d: 0.78s">
+                L<span class="lore-o" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="3.2"/>
+                    <path class="lore-arrow" d="M16 32L32 16M19 16h13v13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>RE
+              </span>
+            </span>
+            <span class="mask-line s1-year-line">
+              <span class="line-inner" style="--d: 0.96s">
+                25<span class="year-arrow" aria-hidden="true">↗</span>26
+              </span>
+            </span>
+          </h1>
+        </div>
+
+        <div class="s1-globe-wrap" aria-hidden="true">
+          <svg class="s1-globe" viewBox="0 0 140 140" fill="none" stroke="rgba(10,10,10,0.42)" stroke-width="0.85">
+            <circle cx="70" cy="70" r="62"/>
+            <ellipse cx="70" cy="70" rx="46" ry="62"/>
+            <ellipse cx="70" cy="70" rx="28" ry="62"/>
+            <ellipse cx="70" cy="70" rx="10" ry="62"/>
+            <ellipse cx="70" cy="70" rx="62" ry="44"/>
+            <ellipse cx="70" cy="70" rx="62" ry="22"/>
+            <line x1="8" y1="70" x2="132" y2="70"/>
+            <line x1="70" y1="8" x2="70" y2="132"/>
+          </svg>
+        </div>
+
+        <div class="s1-blob-wrap tilt-layer" data-depth="14" aria-hidden="true">
+          <div class="s1-blob-float">
+            <img src="assets/blob-iridescent.png" alt="" class="s1-blob-img" />
+            <div class="s1-stamp-wrap">
+              <svg class="s1-stamp-svg" viewBox="0 0 120 120">
+                <defs>
+                  <path id="stampCircle" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"/>
+                </defs>
+                <circle cx="60" cy="60" r="57.5" fill="#E3FF00"/>
+                <text fill="#0A0A0A" font-family="Inter, sans-serif" font-weight="700" font-size="9.6" letter-spacing="1.35">
+                  <textPath href="#stampCircle" startOffset="0%">19.12.2025 • 15.12.2026 • ANNUAL RECAP • </textPath>
+                </text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="s1-footer">
+          <button class="pill-cta s1-cta" id="btnStart" type="button">
+            <span>СМОТРЕТЬ ИТОГИ</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+          </button>
+          <p class="s1-caption anim-fade-up" style="--d: 1.25s">
+            307 ДНЕЙ ПЕРЕПИСКИ • 11 ЧАСОВ ГОЛОСОВЫХ •<br/>
+            0 ШАНСОВ ОСТАТЬСЯ РАВНОДУШНЫМИ
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 2 — ПЕРВЫЕ ВЕХИ (MILESTONES)
+           ========================================================= -->
+      <section class="slide slide-2" data-slide="1" data-duration="16500">
+        <div class="topbar s-std-topbar">
+          <div class="brand-lockup">
+            <span class="brand-name">SMNVWV</span>
+            <span class="brand-x">×</span>
+            <span class="brand-name">УМНИЦА<sup>®</sup></span>
+          </div>
+          <div class="slide-pager">
+            <span class="pager-cur">02</span>
+            <span class="pager-dash"></span>
+            <span class="pager-tot">08</span>
+          </div>
+        </div>
+
+        <span class="crosshair s2-ch-tl" style="--d: 0.18s"></span>
+        <span class="crosshair s2-ch-tr" style="--d: 0.28s"></span>
+        <span class="crosshair s2-ch-bl" style="--d: 1.15s"></span>
+        <span class="crosshair s2-ch-br" style="--d: 1.25s"></span>
+
+        <div class="s2-header">
+          <div class="s2-title-group">
+            <span class="mask-line"><h2 class="s2-title line-inner" style="--d: 0.22s">ПЕРВЫЕ ВЕХИ</h2></span>
+            <span class="neon-dot" style="--d: 0.48s"></span>
+          </div>
+          <div class="s2-sub anim-fade-in" style="--d: 0.42s">ХРОНОЛОГИЯ СТАРТА <span>↗</span></div>
+        </div>
+
+        <div class="s2-grid">
+          <article class="tech-card s2-card" style="--d: 0.42s">
+            <div class="tech-notch-top"></div>
+            <div class="card-arrow">↗</div>
+            <div class="card-num">01 /</div>
+            <h3 class="card-title">ПЕРВОЕ<br/>СООБЩЕНИЕ</h3>
+            <div class="date-pill" style="--pd: 0.68s">19 ДЕКАБРЯ 2025, 16:47</div>
+            <p class="card-copy">Первым написал Умница. Ответ прилетел через 5 минут: одно слово и 👋. Начало легенды без лишних прелюдий.</p>
+            <div class="tech-notch-bot"></div>
+          </article>
+
+          <article class="tech-card s2-card" style="--d: 0.74s">
+            <div class="tech-notch-top"></div>
+            <div class="card-arrow">↗</div>
+            <div class="card-num">02 /</div>
+            <h3 class="card-title">ПЕРВОЕ<br/>ГОЛОСОВОЕ</h3>
+            <div class="date-pill" style="--pd: 1.0s">20 ДЕКАБРЯ 2025</div>
+            <p class="card-copy">Записал Smnvwv. На следующий же день стало ясно: печатать — для слабаков.</p>
+          </article>
+
+          <article class="tech-card s2-card" style="--d: 1.06s">
+            <div class="tech-notch-top"></div>
+            <div class="card-arrow">↗</div>
+            <div class="card-num">03 /</div>
+            <h3 class="card-title">ПЕРВОЕ<br/>«МЫ»</h3>
+            <div class="date-pill" style="--pd: 1.32s">28 ДЕКАБРЯ 2025</div>
+            <p class="card-copy">Smnvwv: «Ну, я думаю после нового года нужно будет нам с тобой к психологу сходить. Так, для ознакомления». План готов.</p>
+            <div class="tech-notch-bot"></div>
+          </article>
+
+          <article class="tech-card tech-card-hero s2-card" style="--d: 1.38s">
+            <div class="hero-neon-offset"></div>
+            <div class="tech-card-inner">
+              <div class="card-arrow">↗</div>
+              <div class="card-num">04 /</div>
+              <h3 class="card-title">ПЕРВОЕ<br/>«ЛЮБЛЮ»</h3>
+              <div class="date-pill" style="--pd: 1.65s">10 ЯНВАРЯ 2026, 20:40</div>
+              <p class="card-copy">Smnvwv: «Не, ну я тебя люблю конечно». Ответ через 55 сек. Плюс Новый год 01.01 в 00:03 от Умницы.</p>
+              <div class="tech-notch-bot-dark"></div>
+            </div>
+            <div class="reaction-pill" style="--d: 1.98s">СКОРОСТЬ РЕАКЦИИ <span>↗</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 3 — СУХИЕ ЦИФРЫ, ЖИРНЫЙ ЛОР (BIG STATS)
+           ========================================================= -->
+      <section class="slide slide-3" data-slide="2" data-duration="14500">
+        <div class="topbar s-std-topbar s3-topbar">
+          <div class="brand-lockup">
+            <span class="brand-name">SMNVWV</span>
+            <span class="brand-x">×</span>
+            <span class="brand-name">УМНИЦА<sup>®</sup></span>
+          </div>
+          <div class="slide-pager">
+            <span class="pager-cur">03</span>
+            <span class="pager-dash"></span>
+            <span class="pager-tot">08</span>
+          </div>
+        </div>
+        <div class="grid-line grid-h s3-h-top"></div>
+
+        <span class="crosshair s3-ch-tr" style="--d: 0.35s"></span>
+
+        <div class="s3-header">
+          <h2 class="s3-headline">
+            <span class="mask-line"><span class="line-inner" style="--d: 0.2s">СУХИЕ ЦИФРЫ,</span></span>
+            <span class="mask-line"><span class="line-inner" style="--d: 0.4s">ЖИРНЫЙ ЛОР</span></span>
+          </h2>
+          <div class="s3-sub-row">
+            <div class="brush-highlight" style="--d: 0.68s">
+              <span class="brush-bg"></span>
+              <span class="brush-text">ТОМ СОЙЕР НА МИНИМАЛКАХ</span>
+            </div>
+            <span class="s3-arrow anim-fade-in" style="--d: 0.85s">↗</span>
+          </div>
+        </div>
+
+        <div class="s3-metrics-wrap">
+          <div class="s3-line-top"></div>
+          <div class="s3-line-mid-h"></div>
+          <div class="s3-line-mid-v1"></div>
+          <div class="s3-line-mid-v2"></div>
+          <div class="s3-line-bot"></div>
+
+          <div class="s3-metrics">
+            <div class="metric-cell" style="--d: 0.62s">
+              <div class="metric-val counter" data-target="14205" data-format="space">0</div>
+              <div class="metric-label">СООБЩЕНИЙ ВСЕГО</div>
+              <div class="metric-desc">13 359 в 2026 году<br/>(~38 в день)</div>
+            </div>
+            <div class="metric-cell" style="--d: 0.88s">
+              <div class="metric-val counter" data-target="73331" data-format="space">0</div>
+              <div class="metric-label">СЛОВО НАПИСАНО</div>
+              <div class="metric-desc">~293 страницы<br/>(как Том Сойер целиком)</div>
+            </div>
+            <div class="metric-cell" style="--d: 1.14s">
+              <div class="metric-val"><span class="counter" data-target="40">0</span> ДНЕЙ</div>
+              <div class="metric-label">СТРИК БЕЗ<br/>ПЕРЕРЫВА</div>
+              <div class="metric-desc">12 января — 20 февраля</div>
+            </div>
+            <div class="metric-cell" style="--d: 1.4s">
+              <div class="metric-val counter" data-target="304">0</div>
+              <div class="metric-label">В САМЫЙ<br/>ЖАРКИЙ ДЕНЬ</div>
+              <div class="metric-desc">Абсолютный рекорд<br/>перегрева</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s3-chrome-wrap tilt-layer" data-depth="10" aria-hidden="true">
+          <img src="assets/blob-chrome.png" alt="" class="s3-chrome-img" />
+        </div>
+
+        <div class="s3-banner" style="--d: 1.65s">
+          <p>НА СВЯЗИ 294 ДНЯ ИЗ 349 • СКИДКА НА ССОРЫ — 72% •<br/>СДАЧА: ОСТАВЬТЕ СЕБЕ</p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 4 — АРХЕТИПЫ: КТО ЕСТЬ КТО (DUEL CARDS)
+           ========================================================= -->
+      <section class="slide slide-4" data-slide="3" data-duration="15500">
+        <div class="grid-line grid-v s4-v-left"></div>
+        <div class="grid-line grid-v s4-v-right"></div>
+        <div class="grid-line grid-h s4-h-top"></div>
+        <div class="grid-line grid-h s4-h-mid1"></div>
+        <div class="grid-line grid-h s4-h-mid2"></div>
+        <div class="grid-line grid-h s4-h-bot"></div>
+
+        <span class="crosshair s4-ch-tl" style="--d: 0.18s"></span>
+        <span class="crosshair s4-ch-tr" style="--d: 0.24s"></span>
+        <span class="crosshair s4-ch-c1" style="--d: 0.6s"></span>
+        <span class="crosshair s4-ch-c2" style="--d: 1.3s"></span>
+
+        <div class="topbar s-std-topbar">
+          <div class="brand-lockup">
+            <span class="brand-name">SMNVWV</span>
+            <span class="brand-x">×</span>
+            <span class="brand-name">УМНИЦА<sup>®</sup></span>
+          </div>
+          <div class="slide-pager">
+            <span class="pager-cur">04</span>
+            <span class="pager-dash"></span>
+            <span class="pager-tot">08</span>
+          </div>
+        </div>
+
+        <div class="s4-header">
+          <h2 class="s4-headline">
+            <span class="mask-line"><span class="line-inner" style="--d: 0.2s">АРХЕТИПЫ:</span></span>
+            <span class="mask-line"><span class="line-inner" style="--d: 0.38s">КТО ЕСТЬ КТО</span></span>
+          </h2>
+          <div class="s4-duet-pill" style="--d: 0.6s">ДУЭТ «НА РАВНЫХ» • 16% ПАР</div>
+        </div>
+
+        <div class="s4-peek-blob" aria-hidden="true">
+          <img src="assets/blob-iridescent.png" alt="" />
+        </div>
+
+        <div class="s4-cards">
+          <article class="arch-card arch-lime" style="--d: 0.62s">
+            <div class="arch-top">
+              <span class="arch-user">SMNVWV</span>
+              <span class="arch-arrow">↗</span>
+            </div>
+            <div class="arch-divider"></div>
+            <h3 class="arch-role">РАДИОВЕДУЩИЙ</h3>
+
+            <div class="arch-visuals arch-vis-radio">
+              <div class="mic-wrap">
+                <span class="mic-wave mic-wave-1"></span>
+                <span class="mic-wave mic-wave-2"></span>
+                <svg class="mic-svg" viewBox="0 0 48 64" fill="currentColor">
+                  <rect x="14" y="4" width="20" height="32" rx="10"/>
+                  <rect x="14" y="13" width="7" height="3" fill="#E3FF00"/>
+                  <rect x="27" y="13" width="7" height="3" fill="#E3FF00"/>
+                  <rect x="14" y="21" width="7" height="3" fill="#E3FF00"/>
+                  <rect x="27" y="21" width="7" height="3" fill="#E3FF00"/>
+                  <path d="M8 25v4a16 16 0 0 0 32 0v-4" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+                  <line x1="24" y1="45" x2="24" y2="56" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+                  <line x1="15" y1="56" x2="33" y2="56" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <img src="assets/icon-headphones.png" alt="Наушники" class="headphones-img" />
+            </div>
+
+            <div class="arch-stat">
+              <span class="counter" data-target="11">0</span> ЧАСОВ<br/>01 МИНУТА АУДИО
+            </div>
+            <p class="arch-copy">Голосовые вместо текста — и так даже лучше. Говорит голосом в 1,9 раза чаще.</p>
+            <button class="arch-open-btn arch-btn-dark" type="button" data-open-dossier="smnvwv">
+              <span>SMNVWV</span>
+              <span class="arch-btn-arr">↗</span>
+            </button>
+          </article>
+
+          <article class="arch-card arch-dark" style="--d: 0.88s">
+            <div class="arch-top">
+              <span class="arch-user arch-mint">УМНИЦА</span>
+              <span class="arch-arrow">↗</span>
+            </div>
+            <div class="arch-divider"></div>
+            <h3 class="arch-role">ШУТНИК</h3>
+
+            <div class="arch-visuals arch-vis-jester">
+              <svg class="jester-svg" viewBox="0 0 64 64" fill="#2EF5D4">
+                <circle cx="9" cy="22" r="4.2"/>
+                <circle cx="35" cy="8" r="4.2"/>
+                <circle cx="55" cy="22" r="4.2"/>
+                <path d="M12 25c5-9 13-11 20-3 2-8 7-12 13-10-4 4-4 8-2 12 6-5 10-4 12 1-7 4-10 8-10 11H19c0-4-3-8-7-11z"/>
+                <circle cx="32" cy="44" r="15"/>
+                <path d="M24.5 41.5c1.5-2 3.5-2 5 0" fill="none" stroke="#060606" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M34.5 41.5c1.5-2 3.5-2 5 0" fill="none" stroke="#060606" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M24 47.5c2 4.5 14 4.5 16 0z" fill="#060606"/>
+              </svg>
+              <img src="assets/icon-laugh.png" alt="Смех" class="laugh-img" />
+            </div>
+
+            <div class="arch-stat">
+              <span class="counter" data-target="1003" data-format="space">0</span> РАЗА<br/>СМЕЯЛИСЬ
+            </div>
+            <p class="arch-copy">Генератор мемов и главный по вайбу. 5 шуток на каждые 100 сообщений.</p>
+            <button class="arch-open-btn arch-btn-lime" type="button" data-open-dossier="umnitsa">
+              <span>УМНИЦА</span>
+              <span class="arch-btn-arr">↗</span>
+            </button>
+          </article>
+        </div>
+
+        <div class="s4-verdict" style="--d: 1.5s">
+          <div class="verdict-row">
+            <span class="verdict-title">ОФИЦИАЛЬНЫЙ ВЕРДИКТ: 59% ЗУМЕРЫ</span>
+            <span class="verdict-arrow">↗</span>
+          </div>
+          <div class="verdict-pill">«Пхпх» вместо «ахаха» • Смайлы 💀 и 😭 вместо точек</div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 5 — СЛОВАРЬ ЧАТА (THERMAL RECEIPT)
+           ========================================================= -->
+      <section class="slide slide-5" data-slide="4" data-duration="16500">
+        <div class="topbar s-std-topbar">
+          <div class="brand-lockup">
+            <span class="brand-name">SMNVWV</span>
+            <span class="brand-x">×</span>
+            <span class="brand-name">УМНИЦА<sup>®</sup></span>
+          </div>
+          <div class="slide-pager">
+            <span class="pager-cur">05</span>
+            <span class="pager-dash"></span>
+            <span class="pager-tot">08</span>
+          </div>
+        </div>
+
+        <div class="grid-line grid-h s5-h-top"></div>
+        <div class="grid-line grid-v s5-v-right"></div>
+        <div class="grid-line grid-h s5-h-bot"></div>
+
+        <span class="crosshair s5-ch-tr" style="--d: 0.25s"></span>
+        <span class="crosshair s5-ch-bl" style="--d: 1.5s"></span>
+        <span class="crosshair s5-ch-br" style="--d: 1.6s"></span>
+
+        <div class="s5-marble-right" aria-hidden="true">
+          <img src="assets/marble-right.png" alt="" />
+        </div>
+        <div class="s5-marble-bottom" aria-hidden="true">
+          <img src="assets/marble-bottom.png" alt="" />
+        </div>
+
+        <div class="s5-header">
+          <span class="mask-line"><h2 class="s5-title line-inner" style="--d: 0.2s">СЛОВАРЬ ЧАТА</h2></span>
+          <p class="s5-sub anim-fade-in" style="--d: 0.42s">ЧЕК № 2026 // ОФИЦИАЛЬНЫЙ ПОДСЧЁТ</p>
+        </div>
+
+        <div class="receipt-box">
+          <div class="receipt-row" style="--r: 0">
+            <span class="r-key">01 • «АХАХА»</span>
+            <span class="r-dots"></span>
+            <span class="r-val r-val-neon">× <b class="counter" data-target="762">0</b></span>
+          </div>
+          <div class="receipt-row" style="--r: 1">
+            <span class="r-key">02 • «ДОБРОЕ УТРО»</span>
+            <span class="r-dots"></span>
+            <span class="r-val">× <b class="counter" data-target="124">0</b></span>
+          </div>
+          <div class="receipt-row" style="--r: 2">
+            <span class="r-key">03 • СЕРДЕЧКО 🤍</span>
+            <span class="r-dots"></span>
+            <span class="r-val">× <b class="counter" data-target="298">0</b></span>
+          </div>
+          <div class="receipt-row" style="--r: 3">
+            <span class="r-key">04 • «СПАСИБО»</span>
+            <span class="r-dots"></span>
+            <span class="r-val">× <b class="counter" data-target="64">0</b></span>
+          </div>
+          <div class="receipt-row" style="--r: 4">
+            <span class="r-key">05 • «ПРОСТИ»</span>
+            <span class="r-dots"></span>
+            <span class="r-val">× <b class="counter" data-target="45">0</b></span>
+          </div>
+          <div class="receipt-row" style="--r: 5">
+            <span class="r-key">06 • «ЛЮБЛЮ»</span>
+            <span class="r-dots"></span>
+            <span class="r-val">× <b class="counter" data-target="26">0</b></span>
+          </div>
+          <div class="receipt-row" style="--r: 6">
+            <span class="r-key">07 • «СПОКОЙНОЙ НОЧИ»</span>
+            <span class="r-dots"></span>
+            <span class="r-val">× <b class="counter" data-target="21">0</b></span>
+          </div>
+
+          <div class="receipt-heavy-divider" style="--r: 7"></div>
+
+          <div class="receipt-row receipt-summary" style="--r: 8">
+            <span class="r-key">ГОЛОСОВЫХ В ЧАТЕ</span>
+            <span class="r-dots"></span>
+            <span class="r-val">11 ч 01 мин</span>
+          </div>
+          <div class="receipt-row receipt-summary" style="--r: 9">
+            <span class="r-key">СКИДКА НА ССОРЫ</span>
+            <span class="r-dots"></span>
+            <span class="r-val">72%</span>
+          </div>
+          <div class="receipt-row receipt-summary receipt-last" style="--r: 10">
+            <span class="r-key">СДАЧА</span>
+            <span class="r-dots"></span>
+            <span class="r-val">ОСТАВЬТЕ СЕБЕ</span>
+          </div>
+        </div>
+
+        <div class="s5-footer anim-fade-up" style="--d: 2.35s">
+          <span>СПАСИБО, ЧТО ПИШЕТЕ ДРУГ ДРУГУ ↗</span>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 6 — НАША ЛЕГО-ВСЕЛЕННАЯ
+           ========================================================= -->
+      <section class="slide slide-6" data-slide="5" data-duration="16000">
+        <div class="topbar s-std-topbar">
+          <div class="brand-lockup">
+            <span class="brand-name">SMNVWV</span>
+            <span class="brand-x">×</span>
+            <span class="brand-name">УМНИЦА<sup>®</sup></span>
+          </div>
+          <div class="slide-pager">
+            <span class="pager-cur">06</span>
+            <span class="pager-dash"></span>
+            <span class="pager-tot">08</span>
+          </div>
+        </div>
+        <div class="grid-line grid-h s6-h-top"></div>
+        <div class="grid-line grid-h s6-h-bot"></div>
+        <div class="grid-line grid-v s6-v-bot"></div>
+
+        <div class="s6-header">
+          <div class="s6-top-row">
+            <span class="mask-line"><h2 class="s6-title line-inner" style="--d: 0.2s">НАША</h2></span>
+            <span class="s6-pocket-pill" style="--d: 0.52s">POCKET EDITION ↗</span>
+          </div>
+          <span class="mask-line"><h2 class="s6-title line-inner" style="--d: 0.38s">ЛЕГО-ВСЕЛЕННАЯ</h2></span>
+        </div>
+
+        <div class="s6-frame-wrap tilt-layer" data-depth="9">
+          <span class="crosshair f-ch-tl" style="--d: 0.45s"></span>
+          <span class="crosshair f-ch-tr" style="--d: 0.55s"></span>
+          <span class="crosshair f-ch-bl" style="--d: 0.65s"></span>
+          <span class="crosshair f-ch-br" style="--d: 0.75s"></span>
+
+          <div class="s6-frame">
+            <img src="assets/lego-scene.png" alt="Наша Лего-вселенная" class="s6-lego-img" />
+            <div class="snow-layer" aria-hidden="true">
+              <span class="flake" style="--x: 12%; --s: 4px; --dur: 8.5s; --del: 0s"></span>
+              <span class="flake" style="--x: 28%; --s: 3px; --dur: 10s; --del: -2s"></span>
+              <span class="flake" style="--x: 47%; --s: 5px; --dur: 9.2s; --del: -4s"></span>
+              <span class="flake" style="--x: 68%; --s: 3.5px; --dur: 8s; --del: -1s"></span>
+              <span class="flake" style="--x: 84%; --s: 4.5px; --dur: 9.8s; --del: -3.2s"></span>
+              <span class="flake" style="--x: 92%; --s: 3px; --dur: 7.8s; --del: -1.6s"></span>
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="s6-quote">
+          <span class="quote-highlight" style="--d: 1.15s">
+            <span class="qh-bg"></span>
+            <span class="qh-txt">«— Я знаю! Я хочу... Я... Я хочу...</span>
+          </span>
+          <span class="quote-rest" style="--d: 1.75s">
+            Я хочу стать совсем крошечным и чтобы ты... Положил меня к себе в карман, а я там останусь, чтобы ты мог, когда захочешь, погладить меня по голове... Потому что я люблю тебя»
+          </span>
+        </blockquote>
+
+        <div class="s6-footer">
+          <button class="pill-cta s6-cta" id="btnPocket" type="button">
+            <span class="cta-label">ВСЕГДА В КАРМАНЕ</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+          </button>
+
+          <span class="crosshair s6-ch-bot" style="--d: 1.4s"></span>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 7 — НАШИ ИГРЫ (CO-OP EDITION)
+           ========================================================= -->
+      <section class="slide slide-7" data-slide="6" data-duration="17500">
+        <div class="topbar s-std-topbar">
+          <div class="brand-lockup">
+            <span class="brand-name">SMNVWV</span>
+            <span class="brand-x">×</span>
+            <span class="brand-name">УМНИЦА<sup>®</sup></span>
+          </div>
+          <div class="slide-pager">
+            <span class="pager-cur">07</span>
+            <span class="pager-dash"></span>
+            <span class="pager-tot">08</span>
+          </div>
+        </div>
+
+        <div class="grid-line grid-h s7-h-top"></div>
+        <div class="grid-line grid-v s7-v-right"></div>
+        <div class="grid-line grid-h s7-h-bot"></div>
+
+        <span class="crosshair s7-ch-tr" style="--d: 0.3s"></span>
+        <span class="crosshair s7-ch-mid" style="--d: 1.15s"></span>
+        <span class="crosshair s7-ch-br" style="--d: 1.65s"></span>
+
+        <div class="s7-header">
+          <div class="s7-title-row">
+            <span class="mask-line"><h2 class="s7-title line-inner" style="--d: 0.2s">НАШИ ИГРЫ</h2></span>
+            <span class="s7-coop-pill" style="--d: 0.48s">CO-OP EDITION ↗</span>
+          </div>
+          <div class="s7-quote-wrap">
+            <span class="s7-hl-line" style="--d: 0.65s"><span class="qh-bg"></span><span class="qh-txt">«Вместе прошли эти игры, значит вместе</span></span><br/>
+            <span class="s7-hl-line" style="--d: 0.92s"><span class="qh-bg"></span><span class="qh-txt">пройдем и все остальное»</span></span>
+          </div>
+        </div>
+
+        <!-- 2x2 Game Sleeves Grid -->
+        <div class="s7-games-grid">
+          <div class="game-sleeve" data-game="1" style="--d: 0.72s">
+            <img src="assets/game-trine.png" alt="Trine Enchanted Edition" />
+            <span class="sleeve-sheen"></span>
+          </div>
+          <div class="game-sleeve" data-game="2" style="--d: 0.98s">
+            <img src="assets/game-split.png" alt="Split Fiction" />
+            <span class="sleeve-sheen"></span>
+          </div>
+          <div class="game-sleeve" data-game="3" style="--d: 1.24s">
+            <img src="assets/game-ittakestwo.png" alt="It Takes Two" />
+            <span class="sleeve-sheen"></span>
+          </div>
+          <div class="game-sleeve" data-game="4" style="--d: 1.5s">
+            <img src="assets/game-reanimal.png" alt="Reanimal" />
+            <span class="sleeve-sheen"></span>
+          </div>
+        </div>
+
+        <!-- Numbered Co-op Memories List -->
+        <ol class="s7-list">
+          <li class="s7-item" data-game="1" style="--d: 1.65s">
+            <span class="s7-num">1</span>
+            <span><b>Trine 4</b> — нервы шалили больше всего</span>
+          </li>
+          <li class="s7-item" data-game="2" style="--d: 1.88s">
+            <span class="s7-num">2</span>
+            <span><b>Split fiction</b> — готов проходить ее с тобой раз за разом</span>
+          </li>
+          <li class="s7-item" data-game="3" style="--d: 2.11s">
+            <span class="s7-num">3</span>
+            <span><b>It takes two</b> — начало начал. Помнишь, сколько времени мы на неё потратили?</span>
+          </li>
+          <li class="s7-item" data-game="4" style="--d: 2.34s">
+            <span class="s7-num">4</span>
+            <span><b>Reanimal</b> — тогда было понятно, даже ужастики нам с тобой не страшны</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 8 — ИГРА, КОТОРУЮ МЫ НЕ ПРОШЛИ (MYSTERY TAP-REVEAL)
+           ========================================================= -->
+      <section class="slide slide-8" data-slide="7" data-duration="18000">
+        <div class="topbar s-std-topbar">
+          <div class="brand-lockup">
+            <span class="brand-name">SMNVWV</span>
+            <span class="brand-x">×</span>
+            <span class="brand-name">УМНИЦА<sup>®</sup></span>
+          </div>
+          <div class="slide-pager">
+            <span class="pager-cur">08</span>
+            <span class="pager-dash"></span>
+            <span class="pager-tot">08</span>
+          </div>
+        </div>
+
+        <div class="grid-line grid-h s8-h-top"></div>
+        <div class="grid-line grid-h s8-h-mid1"></div>
+        <div class="grid-line grid-h s8-h-mid2"></div>
+        <div class="grid-line grid-h s8-h-bot"></div>
+        <div class="grid-line grid-v s8-v-left"></div>
+        <div class="grid-line grid-v s8-v-right"></div>
+        <div class="grid-line grid-v s8-v-bot"></div>
+
+        <span class="crosshair s8-ch-tl" style="--d: 0.35s"></span>
+        <span class="crosshair s8-ch-tr" style="--d: 0.42s"></span>
+        <span class="crosshair s8-ch-bl" style="--d: 0.5s"></span>
+        <span class="crosshair s8-ch-br" style="--d: 0.58s"></span>
+        <span class="crosshair s8-ch-b1" style="--d: 1.3s"></span>
+        <span class="crosshair s8-ch-b2" style="--d: 1.4s"></span>
+
+        <div class="s8-header">
+          <span class="mask-line"><h2 class="s8-title line-inner" style="--d: 0.2s">ИГРА, КОТОРУЮ</h2></span>
+          <div class="s8-row2">
+            <span class="mask-line"><h2 class="s8-title line-inner" style="--d: 0.4s">МЫ НЕ ПРОШЛИ</h2></span>
+            <span class="s8-gameover-pill" style="--d: 0.65s">GAME OVER ↗</span>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE MYSTERY TAP-TO-REVEAL COVER -->
+        <div class="s8-stage tilt-layer" data-depth="10">
+          <button class="mystery-card" id="mysteryCard" type="button" aria-label="Нажми, чтобы открыть скрытую игру">
+            <!-- Actual Cover (Completely unrecognizable until revealed) -->
+            <div class="mystery-img-wrap">
+              <img src="assets/game-mk1.png" alt="Секретная игра" class="mystery-img" />
+              <div class="reveal-sheen" aria-hidden="true"></div>
+            </div>
+
+            <!-- Heavy Opaque/Frosted Disguise Veil (hides silhouette & colors 100%) -->
+            <div class="mystery-veil" aria-hidden="true">
+              <div class="veil-blobs">
+                <span class="vb vb-1"></span>
+                <span class="vb vb-2"></span>
+                <span class="vb vb-3"></span>
+              </div>
+              <div class="veil-scanline"></div>
+              <div class="veil-content">
+                <div class="mystery-icon-ring">
+                  <span class="ring-pulse ring-pulse-1"></span>
+                  <span class="ring-pulse ring-pulse-2"></span>
+                  <span class="mystery-q">?</span>
+                </div>
+                <span class="mystery-cta-pill">НАЖМИ, ЧТОБЫ УЗНАТЬ ↗</span>
+                <span class="mystery-sub">СЕКРЕТНЫЙ ФАЙЛ // СКРЫТО</span>
+              </div>
+            </div>
+
+            <!-- Brief flash on reveal -->
+            <div class="reveal-flash" aria-hidden="true"></div>
+          </button>
+        </div>
+
+        <!-- Suspenseful Quote -->
+        <blockquote class="s8-quote">
+          <span class="quote-highlight" style="--d: 0.85s">
+            <span class="qh-bg"></span>
+            <span class="qh-txt">«Она была по истине нервотрепной.</span>
+          </span>
+          <span class="quote-rest" style="--d: 1.35s">
+            Тогда я понял, что это — девятое чудо света, которое мы уберем в долгий ящик и никогда не достанем»
+          </span>
+        </blockquote>
+
+        <!-- Finale Bottom Bar -->
+        <div class="s8-footer">
+          <button class="pill-cta s8-cta" id="btnVault" type="button">
+            <span class="cta-label">В ДОЛГИЙ ЯЩИК</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+          </button>
+
+          <button class="replay-btn" id="btnReplay" type="button" title="Смотреть сначала (R)" aria-label="Смотреть сначала">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+      </section>
+      <!-- =========================================================
+           ARCHETYPE DOSSIER OVERLAY (OPENED FROM SLIDE 4)
+           ========================================================= -->
+      <div class="dossier-modal" id="archetypeModal" aria-hidden="true" role="dialog" aria-label="Карточка архетипа">
+        <!-- Dossier Top Navigation Bar -->
+        <div class="dossier-topbar">
+          <button class="dossier-back-btn" id="btnCloseDossier" type="button">
+            <span>← НАЗАД</span>
+          </button>
+          <div class="dossier-switcher">
+            <button class="dossier-tab" type="button" data-switch-dossier="smnvwv">SMNVWV</button>
+            <button class="dossier-tab" type="button" data-switch-dossier="umnitsa">УМНИЦА</button>
+          </div>
+        </div>
+
+        <div class="dossier-h-top"></div>
+        <div class="dossier-h-bot"></div>
+        <div class="dossier-v-bot"></div>
+
+        <!-- PANEL A: SMNVWV -->
+        <div class="dossier-panel" id="dossier-smnvwv" data-dossier="smnvwv">
+          <div class="dossier-header">
+            <div class="dossier-title-row">
+              <span class="mask-line"><h2 class="dossier-title line-inner" style="--d: 0.1s">АРХЕТИП: SMNVWV</h2></span>
+              <span class="dossier-badge" style="--d: 0.28s">ДЛЯ НЕГО • РАДИОВЕДУЩИЙ ↗</span>
+            </div>
+            <div class="dossier-quote">
+              <span class="d-hl-line" style="--d: 0.36s"><span class="qh-bg"></span><span class="qh-txt">«Почти полсуток в эфире: 11 часов</span></span><br/>
+              <span class="d-hl-line" style="--d: 0.52s"><span class="qh-bg"></span><span class="qh-txt">голосовых, подкасты вместо текста</span></span><br/>
+              <span class="d-hl-line" style="--d: 0.68s"><span class="qh-bg"></span><span class="qh-txt">и планы на будущее»</span></span>
+            </div>
+          </div>
+
+          <div class="dossier-box-wrap">
+            <span class="crosshair d-ch-tl" style="--d: 0.25s"></span>
+            <span class="crosshair d-ch-tr" style="--d: 0.3s"></span>
+            <span class="crosshair d-ch-bl" style="--d: 0.35s"></span>
+            <span class="crosshair d-ch-br" style="--d: 0.4s"></span>
+
+            <div class="dossier-box">
+              <div class="dossier-box-head">
+                <span class="dossier-type-mark">ТИП:</span>
+                <span>ХРОНИКЁР И ГОЛОС ЧАТА</span>
+              </div>
+
+              <div class="dossier-art-wrap">
+                <img src="assets/dossier-smnvwv.png" alt="Хроникёр и голос чата" class="dossier-art dossier-art-smnvwv" />
+              </div>
+
+              <ul class="dossier-bullets">
+                <li style="--bi: 0"><b>11 ЧАСОВ 01 МИНУТА ГОЛОСОВЫХ</b> — собственный подкаст без перерыва</li>
+                <li style="--bi: 1"><b>ГОЛОСОВЫЕ &gt; ТЕКСТ В 1,9 РАЗА</b> — печатать — это для слабаков</li>
+                <li style="--bi: 2"><b>ПЕРВЫЙ ВОЙС (20 декабря 2025)</b> — задал аудио-темп на год вперёд</li>
+                <li style="--bi: 3"><b>ПЕРВОЕ «МЫ» (28 декабря 2025)</b> — сразу зашёл с плана на будущее</li>
+                <li style="--bi: 4"><b>ПРЯМОЙ И ТЁПЛЫЙ</b> — «Не, ну я тебя люблю конечно» и «хочу в карман»</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="dossier-ticker">
+            СВЯЗЬ НА РАВНЫХ • ПУЛЬС ЧАТА 128 BPM • <span class="ticker-hl">ХРОНИКА 2025—2026</span>
+          </div>
+
+          <div class="dossier-footer">
+            <button class="pill-cta dossier-cta" id="btnListenVoice" type="button">
+              <span class="cta-label">ПОСЛУШАТЬ ВОЙС</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+            </button>
+            <span class="crosshair d-ch-bot" style="--d: 0.8s"></span>
+          </div>
+        </div>
+
+        <!-- PANEL B: УМНИЦА -->
+        <div class="dossier-panel" id="dossier-umnitsa" data-dossier="umnitsa">
+          <div class="dossier-header">
+            <div class="dossier-title-row">
+              <span class="mask-line"><h2 class="dossier-title line-inner" style="--d: 0.1s">АРХЕТИП: УМНИЦА</h2></span>
+              <span class="dossier-badge" style="--d: 0.28s">ДЛЯ МЕНЯ • ШУТНИК ↗</span>
+            </div>
+            <div class="dossier-quote">
+              <span class="d-hl-line" style="--d: 0.36s"><span class="qh-bg"></span><span class="qh-txt">«1 003 смеха за год, мгновенные</span></span><br/>
+              <span class="d-hl-line" style="--d: 0.52s"><span class="qh-bg"></span><span class="qh-txt">ответы за 55 секунд и первый шаг</span></span><br/>
+              <span class="d-hl-line" style="--d: 0.68s"><span class="qh-bg"></span><span class="qh-txt">в летописи»</span></span>
+            </div>
+          </div>
+
+          <div class="dossier-box-wrap">
+            <span class="crosshair d-ch-tl" style="--d: 0.25s"></span>
+            <span class="crosshair d-ch-tr" style="--d: 0.3s"></span>
+            <span class="crosshair d-ch-bl" style="--d: 0.35s"></span>
+            <span class="crosshair d-ch-br" style="--d: 0.4s"></span>
+
+            <div class="dossier-box">
+              <div class="dossier-box-head">
+                <span>ТИП: ИНИЦИАТОР И СТРАТЕГ</span>
+              </div>
+
+              <div class="dossier-art-wrap">
+                <img src="assets/dossier-umnitsa.png" alt="Инициатор и стратег" class="dossier-art dossier-art-umnitsa" />
+              </div>
+
+              <ul class="dossier-bullets">
+                <li style="--bi: 0"><b>1 003 РАЗА СМЕЯЛИСЬ</b> — стабильные 5 шуток на каждые 100 сообщений</li>
+                <li style="--bi: 1"><b>ПЕРВЫЙ ШАГ</b> — написал первым 19 декабря 2025 в 16:47</li>
+                <li style="--bi: 2"><b>НОВЫЙ ГОД</b> — поздравил самым первым 1 января в 00:03</li>
+                <li style="--bi: 3"><b>МГНОВЕННЫЙ ПИНГ</b> — ответ на признание «люблю» за 55 секунд</li>
+                <li style="--bi: 4"><b>ДВИГАТЕЛЬ CO-OP</b> — от It Takes Two до Trine 4 и Split Fiction</li>
+                <li style="--bi: 5"><b>59% ЗУМЕР</b> — смех через «пхпх», смайлы 💀 и 😭 вместо точек</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="dossier-ticker">
+            ДУЭТ НА РАВНЫХ • 59% ЗУМЕР • <span class="ticker-hl">СКИДКА НА ССОРЫ — 72%</span>
+          </div>
+
+          <div class="dossier-footer">
+            <button class="pill-cta dossier-cta" id="btnSendMeme" type="button">
+              <span class="cta-label">ОТПРАВИТЬ МЕМ</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+            </button>
+            <span class="crosshair d-ch-bot" style="--d: 0.8s"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-arrow nav-arrow-next" id="btnNext" aria-label="Следующий слайд">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </main>
+
+  <footer class="desktop-hint" aria-hidden="true">
+    <span>Тап / Свайп или клавиши <b>←</b> <b>→</b></span>
+    <i>•</i>
+    <span>Удерживай или <b>Пробел</b> — пауза</span>
+    <i>•</i>
+    <span><b>M</b> — трек sombr</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
